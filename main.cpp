@@ -12,6 +12,7 @@
 using namespace wfrest;
 using Json = nlohmann::json;
 
+
 //计时器
 class Timer {
 private:
@@ -35,10 +36,29 @@ public:
 
 
 int main() {
+    {
+        double balance[5] = {1000.0, 2.0, 3.4, 7.0, 50.0};
+        double *balanc = balance;
 
-    // 原始明文
+        double arr[2][4] = {{1, 2, 3, 4},
+                            {5, 6, 7, 8}};
+
+
+        double *px[5];
+        px[0] = new double(12);
+        double cc = 123;
+        px[1] = &cc;
+        // 原始明文
+
+        int (*p)[7];
+        int array[3][7]={1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21};
+        p=array;
+    }
+
     std::string src_text = "test begin\n this is an rsa test example!!! this is an rsa test example!!! this is an rsa test example!!! this is an rsa test example!!! this is an rsa test example!!! this is an rsa test example!!! this is an rsa test example!!! this is an rsa test example!!! this is an rsa test example!!! this is an rsa test example!!! this is an rsa test example!!! this is an rsa test example!!! this is an rsa test example!!! \ntest end";
     //src_text = "rsa test";
+
+
 
     std::string encrypt_text;
     std::string decrypt_text;
