@@ -34,6 +34,13 @@ int main() {
         )";
         resp->Json(invalid_text);
     });
+    svr.GET("/json5", [](const HttpReq *req, HttpResp *resp) {
+        std::string innnerText = R"(
+        {
+            "numbers": [1, 2, 3]
+        })";
+        resp->Json(innnerText);
+    });
 
     // recieve json
     //   curl -X POST http://ip:port/json4

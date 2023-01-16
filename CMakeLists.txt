@@ -6,3 +6,4 @@ set(CMAKE_CXX_STANDARD 17)
 add_executable(hola_server main.cpp)
 target_link_libraries(hola_server wfrest) #关键，如果不加会报错，编译的时候找不到函数
 target_link_libraries(hola_server curl) #关键，如果不加会报错，编译的时候找不到函数
+target_link_libraries(hola_server crypto) #关键，如果不加会报错，编译的时候找不到函数
