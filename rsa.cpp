@@ -26,13 +26,13 @@ void GenerateRSAKey(std::string &out_pub_key, std::string &out_pri_key) {
     char *pub_key = nullptr; // 公钥
 
     // 生成密钥对
-    RSA *keypair = RSA_generate_key(KEY_LENGTH, RSA_3, NULL, NULL);
+    RSA *keypair = RSA_generate_key(KEY_LENGTH, RSA_3, nullptr, nullptr);
 
     BIO *pri = BIO_new(BIO_s_mem());
     BIO *pub = BIO_new(BIO_s_mem());
 
     // 生成私钥
-    PEM_write_bio_RSAPrivateKey(pri, keypair, NULL, NULL, 0, NULL, NULL);
+    PEM_write_bio_RSAPrivateKey(pri, keypair, nullptr, nullptr, 0, nullptr, nullptr);
     // 注意------生成第1种格式的公钥
     //PEM_write_bio_RSAPublicKey(pub, keypair);
     // 注意------生成第2种格式的公钥（此处代码中使用这种）
@@ -92,7 +92,7 @@ std::string RsaPriEncrypt(const std::string &clear_text, std::string &pri_key) {
     std::string encrypt_text;
     BIO *keybio = BIO_new_mem_buf((unsigned char *) pri_key.c_str(), -1);
     RSA *rsa = RSA_new();
-    rsa = PEM_read_bio_RSAPrivateKey(keybio, &rsa, NULL, NULL);
+    rsa = PEM_read_bio_RSAPrivateKey(keybio, &rsa, NULL, nullptr);
     if (!rsa) {
         BIO_free_all(keybio);
         return std::string("");
@@ -142,7 +142,7 @@ std::string RsaPubDecrypt(const std::string &cipher_text, const std::string &pub
     // 注意-------使用第1种格式的公钥进行解密
     //rsa = PEM_read_bio_RSAPublicKey(keybio, &rsa, NULL, NULL);
     // 注意-------使用第2种格式的公钥进行解密（我们使用这种格式作为示例）
-    rsa = PEM_read_bio_RSA_PUBKEY(keybio, &rsa, NULL, NULL);
+    rsa = PEM_read_bio_RSA_PUBKEY(keybio, &rsa, nullptr, nullptr);
     if (!rsa) {
         unsigned long err = ERR_get_error(); //获取错误号
         char err_msg[1024] = {0};
@@ -194,7 +194,7 @@ std::string RsaPubEncrypt(const std::string &clear_text, const std::string &pub_
     // 注意-----第1种格式的公钥
     //rsa = PEM_read_bio_RSAPublicKey(keybio, &rsa, NULL, NULL);
     // 注意-----第2种格式的公钥（这里以第二种格式为例）
-    rsa = PEM_read_bio_RSA_PUBKEY(keybio, &rsa, NULL, NULL);
+    rsa = PEM_read_bio_RSA_PUBKEY(keybio, &rsa, nullptr, nullptr);
 
     // 获取RSA单次可以处理的数据块的最大长度
     int key_len = RSA_size(rsa);
@@ -238,7 +238,7 @@ std::string RsaPriDecrypt(const std::string &cipher_text, const std::string &pri
     BIO *keybio;
     keybio = BIO_new_mem_buf((unsigned char *) pri_key.c_str(), -1);
 
-    rsa = PEM_read_bio_RSAPrivateKey(keybio, &rsa, NULL, NULL);
+    rsa = PEM_read_bio_RSAPrivateKey(keybio, &rsa, nullptr, nullptr);
     if (rsa == nullptr) {
         unsigned long err = ERR_get_error(); //获取错误号
         char err_msg[1024] = {0};
