@@ -36,7 +36,7 @@ void GenerateRSAKey(std::string &out_pub_key, std::string &out_pri_key) {
     // 注意------生成第1种格式的公钥
     //PEM_write_bio_RSAPublicKey(pub, keypair);
     // 注意------生成第2种格式的公钥（此处代码中使用这种）
-    PEM_write_bio_RSA_PUBKEY(pub, keypair);
+    PEM_write_bio_RSAPublicKey(pub, keypair);
 
     // 获取长度
     pri_len = BIO_pending(pri);
