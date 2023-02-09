@@ -142,7 +142,7 @@ std::string RsaPubDecrypt(const std::string &cipher_text, const std::string &pub
     // 注意-------使用第1种格式的公钥进行解密
     //rsa = PEM_read_bio_RSAPublicKey(keybio, &rsa, NULL, NULL);
     // 注意-------使用第2种格式的公钥进行解密（我们使用这种格式作为示例）
-    rsa = PEM_read_bio_RSA_PUBKEY(keybio, &rsa, nullptr, nullptr);
+    rsa = PEM_read_bio_RSAPublicKey(keybio, &rsa, nullptr, nullptr);
     if (!rsa) {
         unsigned long err = ERR_get_error(); //获取错误号
         char err_msg[1024] = {0};
@@ -194,7 +194,7 @@ std::string RsaPubEncrypt(const std::string &clear_text, const std::string &pub_
     // 注意-----第1种格式的公钥
     //rsa = PEM_read_bio_RSAPublicKey(keybio, &rsa, NULL, NULL);
     // 注意-----第2种格式的公钥（这里以第二种格式为例）
-    rsa = PEM_read_bio_RSA_PUBKEY(keybio, &rsa, nullptr, nullptr);
+    rsa = PEM_read_bio_RSAPublicKey(keybio, &rsa, nullptr, nullptr);
 
     // 获取RSA单次可以处理的数据块的最大长度
     int key_len = RSA_size(rsa);
